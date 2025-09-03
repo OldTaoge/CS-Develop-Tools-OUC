@@ -1,0 +1,407 @@
+\documentclass[10pt,aspectratio=43,mathserif]{beamer}		
+%设置为 Beamer 文档类型，设置字体为 10pt，长宽比为16:9，数学字体为 serif 风格
+
+%%%%-----导入宏包-----%%%%
+\usepackage{seu}
+\usepackage{xeCJK}
+\usepackage{amsmath,amsfonts,amssymb,bm}
+\usepackage{color}
+\usepackage{graphicx,hyperref,url}	
+%%%%%%%%%%%%%%%%%%
+
+
+%%%%-----设置字体-----%%%%
+%Windows和Mac OS下都可用
+\setsansfont[Path=fonts/]{Helvetica}
+
+% \setsansfont{Times New Roman}
+
+%仅Windows可用
+% \setCJKmainfont{Hiragino Sans GB W3}
+
+%仅Mac OS下可用
+%\setCJKmainfont{Songti SC}
+
+%设置 Beamer 主题
+\beamertemplateballitem
+
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{\textbf{目录}}
+    \textbf{\tableofcontents[currentsection]}
+  \end{frame}
+}
+
+
+%%%%----首页信息设置----%%%%
+\title[Report Week 1]{
+\fontsize{13pt}{18pt}
+\selectfont {系统开发工具基础 实验报告 Week 1}
+}
+\subtitle{
+\fontsize{9pt}{14pt}
+\selectfont
+\textbf{System Development Tools Basics Report \\ Week 1}
+}			
+%%%%----标题设置
+
+
+\author[Wentao]{
+  杜文韬 \\\medskip
+  {\small duwentao@stu.ouc.edu.cn} \\
+  \small Project: https://github.com/OldTaoge/CS-Develop-Tools-OUC
+  }
+%%%%----个人信息设置
+
+\institute[OUC]{
+ College of Computer Science and Technology\\
+  Ocean University of China}
+%%%%----机构信息
+
+\date[\today]{
+ \today}
+%%%%----日期信息
+
+
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}				%生成标题页
+
+
+
+\section*{目录}
+
+		\begin{frame}
+		\frametitle{\textbf{目录}}
+		\textbf{\tableofcontents}
+		\end{frame}				%生成提纲页
+
+\section[Git]{Git和GitHub的使用}
+
+	\begin{frame}
+		\frametitle{\textbf{引言}}
+            \begin{block}{\textbf{Git}}
+                \begin{itemize}
+                \item git(/ɡɪt/)是一个分布式版本控制软件
+                    \item 最初由林纳斯·托瓦兹创作，于2005年以GPL许可协议发布，最初目的是为了更好地管理Linux内核开发而设计。
+                    \item 后来git内核已经成熟到可以独立地用作版本控制[8]。很多被广泛使用的软件项目都使用 git 进行版本控制
+                \end{itemize}
+            \end{block}
+        
+            \begin{block}{\textbf{GitHub}}
+                \begin{itemize}
+                    \item GitHub是一个在线软件源代码托管服务平台，用于公开程序或软件的代码
+                    \item GitHub里面的项目可以通过标准的Git命令进行访问和操作。同时，所有的Git命令都可以用到GitHub项目上面
+                \end{itemize}
+            \end{block}
+        \end{frame}
+
+\section[\TeX]{使用 \LaTeX 编辑文档}
+
+		\begin{frame}
+		  \frametitle{\textbf{关于 \LaTeX }}
+            \LaTeX 是一个文档准备系统 (Document Preparing System)，它非常适用于生成高印刷质量的科技类和数学类文档。它也能够生成所有其他种类的文档，小到简单的信件，大到完整的书籍。\LaTeX 使用 \TeX 作为它的排版引擎。
+		\end{frame}
+
+		\begin{frame}
+		  \frametitle{\textbf{关于Overleaf}}
+                Overleaf是一个云端协作式LaTeX编辑器，可用于编写和发布论文。这一编辑器与很多科学杂志出版商有合作关系，不但提供官方期刊的LaTeX模板，还能直接将文件提交至这些出版社。
+		\end{frame}
+
+
+\section[Git 实例]{使用 Git 进行版本管理的操作实例}
+	\begin{frame}
+		\frametitle{\textbf{1.配置Git名和邮箱}}
+
+            \begin{figure}[!t]
+            \centering
+            \includegraphics[width=4in]{figures/1.png}
+            \caption{配置Git名和邮箱}
+            \label{figure1}
+            \end{figure}
+
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{2.创建版本库}}
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=2in]{figures/2.png}
+                \caption{创建版本库}
+                \label{figure2}
+                \end{figure}
+当前目录下多了一个.git的目录，这个目录是Git来跟踪管理版本库
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{3.把文件添加到版本库}}
+          编写一个readme.txt文件，内容如下
+          用命令git add告诉Git，把文件添加到仓库：
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/3.png}
+                \caption{把文件添加到版本库}
+                \label{figure3}
+                \end{figure}
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{4.把文件提交到仓库}}
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/4.png}
+                \caption{把文件提交到仓库}
+                \label{figure4}
+                \end{figure}
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{5.查看暂存区}}
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/5.png}
+                \caption{查看暂存区}
+                \label{figure5}
+                \end{figure}
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{6.查看更改内容}}
+          git diff这个命令看看：
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/6.png}
+                \caption{查看更改内容}
+                \label{figure6}
+                \end{figure}
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{7.查看历史记录}}
+          用git log命令查看：
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/7.png}
+                \caption{查看历史记录}
+                \label{figure7}
+                \end{figure}
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{8.添加远程库}}
+          在本地的learngit仓库下运行命令：
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/8.png}
+                \caption{添加远程库}
+                \label{figure8}
+                \end{figure}	
+            \end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{9.从远程库克隆}}
+          用命令git clone克隆一个本地库：
+
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/9.png}
+                \caption{从远程库克隆}
+                \label{figure9}
+                \end{figure}
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{10.推送更改到远程库}}
+          把本地库的所有内容推送到远程库上：
+
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/10.png}
+                \caption{推送更改到远程库}
+                \label{figure10}
+                \end{figure}
+把本地库的内容推送到远程，用git push命令，实际上是把当前分支master推送到远程。
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{11.回退版本}}
+          把当前版本append GPL回退到上一个版本add distributed，就可以使用git reset命令：
+
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/11.png}
+                \caption{回退版本}
+                \label{figure11}
+                \end{figure}
+--hard参数有啥意义？--hard会回退到上个版本的已提交状态，而--soft会回退到上个版本的未提交状态，--mixed会回退到上个版本已添加但未提交的状态。现在，先放心使用--hard。
+        \end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{12.查看操作历史}}
+          git reflog用来记录你的每一次命令：
+
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/12.png}
+                \caption{查看操作历史}
+                \label{figure12}
+                \end{figure}
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{13.撤销修改}}
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/13.png}
+                \caption{撤销修改}
+                \label{figure13}
+                \end{figure}
+                命令git checkout -- readme.txt意思就是，把readme.txt文件在工作区的修改全部撤销，这里有两种情况：
+
+一种是readme.txt自修改后还没有被放到暂存区，现在，撤销修改就回到和版本库一模一样的状态；
+
+一种是readme.txt已经添加到暂存区后，又作了修改，现在，撤销修改就回到添加到暂存区后的状态。
+
+总之，就是让这个文件回到最近一次git commit或git add时的状态。
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{14.删除文件}}
+          从版本库中删除该文件，那就用命令git rm删掉，并且git commit：
+
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/14.png}
+                \caption{删除文件}
+                \label{figure14}
+                \end{figure}
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{15.创建标签}}
+          git tag <name>就可以打一个新标签：
+
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/15.png}
+                \caption{创建标签}
+                \label{figure15}
+                \end{figure}
+	\end{frame}
+
+
+\section[\TeX 实例]{使用\LaTeX 进行编辑的实例}
+
+
+        \begin{frame}
+		  \frametitle{\textbf{16.排版中文}}
+          用 LATEX 排版中文需要解决两方面问题，一方面是对中文字体的支持，另一方面是对中文
+排版中的一些细节的处理，包括在汉字之间控制断行、标点符号的禁则（如句号、逗号不允许出
+现在行首）、中英文之间插入间距等
+使用 ctex 文档类排版中文的最简例子：
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/16.png}
+                \caption{排版中文}
+                \label{figure16}
+                \end{figure}
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{17.空格和分段}}
+          \LaTeX 源代码中，空格键和 Tab 键输入的空白字符视为“空格”。连续的若干个空白字符视
+为一个空格。一行开头的空格忽略不计。
+行末的换行符视为一个空格；但连续两个换行符，也就是空行，会将文字分段。多个空行被
+视为一个空行。也可以在行末使用 \textbackslash par 命令分段。
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{18.表格}}
+          排版表格最基本的 tabular 环境用法为：
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/17.png}
+                \caption{表格}
+                \label{figure17}
+                \end{figure}
+                接下来的内容将仔细介绍；\& 用来分隔单元格；\textbackslash\textbackslash 用来换
+行；\textbackslash hline 用来在行与行之间绘制横线。
+	\end{frame}
+
+        \begin{frame}
+		  \frametitle{\textbf{19.图片}}
+          在调用了 graphicx 宏包以后，就可以使用 \textbackslash includegraphics 命令加载图片了：
+            \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/18.png}
+                \caption{}
+                \label{figure18}
+                \end{figure}
+其中 filename 为图片文件名，与 \textbackslash include 命令的用法类似，文件名可能需要用相对路径
+或绝对路径表示（见 1.6 节）。图片文件的扩展名一般可不写。另外一定要注意，文件名里既不要
+有空格（类似 \textbackslash include），也不要有多余的英文点号，否则宏包在解析文件名的过程中会出错。
+	\end{frame}
+
+
+        \begin{frame}
+		  \frametitle{\textbf{20.排版数学公式}}
+          数学公式有两种排版方式：其一是与文字混排，称为行内公式；其二是单独列为一行排版，
+称为行间公式。
+行内公式由一对 \$ 符号包裹：
+                \begin{figure}[!t]
+                \centering
+                \includegraphics[width=4in]{figures/19.png}
+                \caption{}
+                \label{figure19}
+                \end{figure}
+单独成行的行间公式在 LATEX 里由 equation 环境包裹。equation 环境为公式自动生成一
+个编号，这个编号可以用 \textbackslash label 和 \textbackslash ref 生成交叉引用，amsmath 的 \textbackslash eqref 命令甚至为引用
+自动加上圆括号；还可以用 \textbackslash tag 命令手动修改公式的编号，或者用 \textbackslash notag 命令取消为公式编
+号（与之基本等效的命令是 \textbackslash nonumber）。
+	\end{frame}
+\section[心得]{实验的心得体会}
+    \begin{frame}
+    \frametitle{\textbf{心得体会：总结与反思}}
+    \begin{block}{整体收获}
+        通过本次为期一周的系统开发工具基础实验，我初步掌握了Git版本控制系统和\LaTeX{}文档排版工具这两大现代软件开发与学术研究中的核心利器。整个学习过程既充满挑战，也收获颇丰。
+        \vspace{1cm} % 增加一些垂直间距
+        
+        本次实验让我深刻认识到，无论是代码还是文档，规范化的管理和专业的呈现都至关重要。
+    \end{block}
+\end{frame}
+
+\begin{frame}
+    \frametitle{\textbf{心得体会：关于Git和GitHub}}
+    \begin{block}{版本控制的实践与理解}
+        在学习Git的过程中，我通过一系列从本地仓库创建到与远程GitHub仓库交互的实际操作，深刻理解了分布式版本控制的核心思想。
+        \vspace{0.5cm}
+        
+        命令行操作虽然在初期稍显繁琐，但其提供的精确控制和清晰的版本历史，让我体会到其在项目管理中的优势。
+    \end{block}
+\end{frame}
+
+\begin{frame}
+    \frametitle{\textbf{心得体会：关于\LaTeX{}和Overleaf}}
+    \begin{block}{专业排版的魅力}
+        \LaTeX{}的学习为我打开了专业文档排版的新大门。相较于“所见即所得”的编辑器，\LaTeX{}通过命令驱动的方式，将内容与格式分离，使我们能更专注于内容创作，同时保证输出文档极高的专业性和一致性。
+        \vspace{0.5cm}
+        
+        从配置中文字体，到创建表格、插入图片，尤其是排版复杂的数学公式，\LaTeX{}都展现出了无与伦比的强大能力和优美效果。云端平台Overleaf的运用，则极大地降低了\LaTeX{}的使用门槛。
+    \end{block}
+\end{frame}
+
+\begin{frame}
+    \frametitle{\textbf{心得体会：未来展望}}
+    \begin{block}{持续学习与应用}
+        总而言之，本次实验让我认识到，无论是用Git管理代码，还是用\LaTeX{}撰写文档，都体现了一种严谨、高效、可追溯的工程化思想。
+        \vspace{0.5cm}
+        
+        虽然目前掌握的还只是基础操作，但我已领略到它们的魅力和实用价值。在未来的学习和工作中，我将继续深入实践，将这些工具熟练运用于实际项目中，以提升自己的专业素养和工作效率。
+    \end{block}
+\end{frame}
+\end{document}
