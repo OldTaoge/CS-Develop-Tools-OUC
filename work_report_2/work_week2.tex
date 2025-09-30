@@ -1,0 +1,422 @@
+\documentclass[10pt,aspectratio=43,mathserif]{beamer}		
+%设置为 Beamer 文档类型，设置字体为 10pt，长宽比为16:9，数学字体为 serif 风格
+
+%%%%-----导入宏包-----%%%%
+\usepackage{seu}
+\usepackage{xeCJK}
+\usepackage{amsmath,amsfonts,amssymb,bm}
+\usepackage{color}
+\usepackage{graphicx,hyperref,url}	
+%%%%%%%%%%%%%%%%%%
+
+
+%%%%-----设置字体-----%%%%
+%Windows和Mac OS下都可用
+\setsansfont[Path=fonts/]{Helvetica}
+
+%\setsansfont{Times New Roman}
+
+%仅Windows可用
+%\setCJKmainfont{Hiragino Sans GB W3}
+
+%仅Mac OS下可用
+%\setCJKmainfont{Songti SC}
+
+
+
+
+%设置 Beamer 主题
+\beamertemplateballitem
+
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{\textbf{目录}}
+    \textbf{\tableofcontents[currentsection]}
+  \end{frame}
+}
+
+%%%%----首页信息设置----%%%%
+\title[Shell & Vim]{
+\fontsize{13pt}{18pt}
+\selectfont {系统开发工具基础 实验报告}
+}
+\subtitle{
+\fontsize{9pt}{14pt}
+\selectfont
+\textbf{Shell 与 Vim 基础入门及使用}
+}			
+%%%%----标题设置
+
+\author[Wentao]{
+  杜文韬 \\\medskip
+  {\small duwentao@stu.ouc.edu.cn} \\
+  \small Project: https://github.com/OldTaoge/CS-Develop-Tools-OUC
+  }
+%%%%----个人信息设置
+
+\institute[OUCCS]{
+ College of Computer Science and Technology\\
+  Ocean University of China}
+%%%%----机构信息
+
+\date[\today]{
+ \today}
+%%%%----日期信息
+
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}				%生成标题页
+
+
+
+\section*{目录}
+
+		\begin{frame}
+		\frametitle{\textbf{目录}}
+		\textbf{\tableofcontents}
+		\end{frame}				%生成提纲页
+
+\section{Shell \& Vim 简介}
+
+		\begin{frame}
+			\frametitle{\textbf{简介}}
+            \begin{block}{\textbf{Shell: 命令解释器}}
+                \begin{itemize}
+                    \item Shell 是一个命令行解释器，是用户与操作系统内核交互的桥梁。
+                    \item 它接收用户输入的命令，并调用相应的程序来执行。
+                    \item 常见的 Shell 有 Bash (Bourne-Again SHell)、Zsh、Fish 等。
+                    \item 通过编写 Shell 脚本，可以实现自动化任务，极大提高工作效率。
+                \end{itemize}
+            \end{block}
+
+            \begin{block}{\textbf{Vim: 强大的文本编辑器}}
+                \begin{itemize}
+                    \item Vim 是一个功能强大、高度可定制的文本编辑器。
+                    \item 它具有多种模式（普通模式、插入模式、可视模式、命令模式等），实现了代码编辑和导航的快速分离。
+                    \item 虽然学习曲线较陡峭，但熟练后可以脱离鼠标，实现极高的编辑效率。
+                    \item 广泛应用于软件开发、系统管理等领域。
+                \end{itemize}
+            \end{block}
+        \end{frame}
+
+\section{Shell 使用实例}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 1: \texttt{ls} - 列出文件和目录}}
+		  \begin{block}{功能说明}
+		  	\texttt{ls} 命令用于显示指定工作目录下的内容。
+		  \end{block}
+		  \begin{block}{常用参数}
+		  	\begin{itemize}
+		  		\item \texttt{-l}: 使用长格式列出文件详细信息。
+		  		\item \texttt{-a}: 显示所有文件，包括隐藏文件（以.开头）。
+		  	\end{itemize}
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 列出当前目录的详细信息
+ls -l
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 2: \texttt{cd} - 切换目录}}
+		  \begin{block}{功能说明}
+		  	\texttt{cd} (Change Directory) 命令用于切换当前工作目录。
+		  \end{block}
+		  \begin{block}{常用操作}
+		  	\begin{itemize}
+		  		\item \texttt{cd /path/to/directory}: 切换到指定目录。
+		  		\item \texttt{cd ..}: 切换到上一级目录。
+		  		\item \texttt{cd ~} 或 \texttt{cd}: 切换到用户主目录。
+		  	\end{itemize}
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 切换到 /var/log 目录
+cd /var/log
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 3: \texttt{pwd} - 显示当前路径}}
+		  \begin{block}{功能说明}
+		  	\texttt{pwd} (Print Working Directory) 命令用于显示当前工作目录的绝对路径。
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 假设当前在用户主目录的 Downloads 文件夹下
+pwd
+# 输出: /home/username/Downloads
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 4: \texttt{mkdir} - 创建目录}}
+		  \begin{block}{功能说明}
+		  	\texttt{mkdir} (Make Directory) 命令用于创建一个新的目录。
+		  \end{block}
+		  \begin{block}{常用参数}
+		  	\begin{itemize}
+		  		\item \texttt{-p}: 确保目录名称存在，如果不存在的父目录就新建一个。
+		  	\end{itemize}
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 在当前目录下创建名为 test 的文件夹
+mkdir test
+
+# 递归创建目录
+mkdir -p project/src/main
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 5: \texttt{touch} - 创建空文件}}
+		  \begin{block}{功能说明}
+		  	\texttt{touch} 命令用于修改文件的时间戳，或者创建一个不存在的空文件。
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 创建一个名为 new_file.txt 的空文件
+touch new_file.txt
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 6: \texttt{cat} - 查看文件内容}}
+		  \begin{block}{功能说明}
+		  	\texttt{cat} (Concatenate) 命令用于连接文件并打印到标准输出设备上，常用于查看内容较少的文本文件。
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 查看 /etc/passwd 文件的内容
+cat /etc/passwd
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 7: \texttt{echo} - 输出文本}}
+		  \begin{block}{功能说明}
+		  	\texttt{echo} 命令用于在终端输出指定的字符串或变量。
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 在终端打印 "Hello, World!"
+echo "Hello, World!"
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 8: \texttt{grep} - 文本搜索}}
+		  \begin{block}{功能说明}
+		  	\texttt{grep} 命令用于在文件中搜索包含指定模式的行。
+		  \end{block}
+		  \begin{block}{常用参数}
+		    \begin{itemize}
+		  	    \item \texttt{-i}: 忽略大小写。
+		  	    \item \texttt{-r}: 递归搜索目录下的所有文件。
+		  	\end{itemize}
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 在 access.log 文件中查找包含 "error" 的行
+grep "error" access.log
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 9: \texttt{|} - 管道}}
+		  \begin{block}{功能说明}
+		  	管道符 \texttt{|} 用于将一个命令的输出作为另一个命令的输入。
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 列出当前目录所有文件，并从中筛选出包含 ".log" 的行
+ls -l | grep ".log"
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 10: \texttt{>} - 输出重定向}}
+		  \begin{block}{功能说明}
+		  	\texttt{>} 用于将命令的输出写入到一个文件中（会覆盖原有内容）。\texttt{>>} 则为追加内容。
+		  \end{block}
+		  \begin{block}{示例代码}
+		  \begin{minted}{bash}
+# 将当前目录的文件列表写入到 file_list.txt 文件中
+ls > file_list.txt
+		  \end{minted}
+		  \end{block}
+		\end{frame}
+
+\section{Vim 使用实例}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 11: 进入插入模式}}
+		  \begin{block}{说明}
+		  	在普通模式 (Normal Mode) 下，Vim 不会直接输入文字。需要切换到插入模式 (Insert Mode) 才能进行编辑。
+		  \end{block}
+		  \begin{block}{常用按键}
+		  	\begin{itemize}
+		  		\item \texttt{i}: 在光标前进入插入模式。
+		  		\item \texttt{a}: 在光标后进入插入模式。
+		  		\item \texttt{o}: 在当前行下方插入一个新行并进入插入模式。
+		  	\end{itemize}
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 12: 返回普通模式}}
+		  \begin{block}{说明}
+		  	普通模式是 Vim 的核心，所有强大的编辑命令都在该模式下执行。从其他模式返回普通模式是最高频的操作。
+		  \end{block}
+		  \begin{block}{按键}
+		  	在插入模式或可视模式下，按 \texttt{Esc} 键返回普通模式。
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 13: 保存与退出}}
+		  \begin{block}{说明}
+		  	这些操作在命令模式 (Command-line Mode) 下执行，通过在普通模式下输入 \texttt{:} 进入。
+		  \end{block}
+		  \begin{block}{常用命令}
+		  	\begin{itemize}
+		  		\item \texttt{:w}: 保存 (write) 当前文件。
+		  		\item \texttt{:q}: 退出 (quit)。如果文件已修改但未保存，会提示错误。
+		  		\item \texttt{:wq}: 保存并退出。
+		  		\item \texttt{:q!}: 强制退出，不保存修改。
+		  	\end{itemize}
+		  \end{block}
+		\end{frame}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 14: \texttt{dd} - 删除行}}
+		  \begin{block}{说明}
+		  	在普通模式下，快速删除整行。
+		  \end{block}
+		  \begin{block}{操作}
+		  	连续按两次 \texttt{d} 键，即 \texttt{dd}，会删除光标所在的当前行。
+		  \end{block}
+		  \begin{block}{扩展}
+		  	\texttt{3dd} 会删除从当前行开始的 3 行。
+		  \end{block}
+		\end{frame}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 15: \texttt{yy} - 复制行}}
+		  \begin{block}{说明}
+		  	在普通模式下，快速复制（Vim 中称为 "yank"）整行。
+		  \end{block}
+		  \begin{block}{操作}
+		  	连续按两次 \texttt{y} 键，即 \texttt{yy}，会复制光标所在的当前行。
+		  \end{block}
+		  \begin{block}{扩展}
+		  	\texttt{3yy} 会复制从当前行开始的 3 行。
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 16: \texttt{p} - 粘贴}}
+		  \begin{block}{说明}
+		  	在普通模式下，将在 \texttt{dd} 或 \texttt{yy} 操作中删除或复制的内容粘贴出来。
+		  \end{block}
+		  \begin{block}{操作}
+		  	按 \texttt{p} 键 (paste)，会将缓冲区的内容粘贴到光标所在行的下方。
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 17: \texttt{u} - 撤销}}
+		  \begin{block}{说明}
+		  	在普通模式下，撤销上一步的操作。
+		  \end{block}
+		  \begin{block}{操作}
+		  	按 \texttt{u} 键 (undo) 即可。
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 18: \texttt{Ctrl+r} - 重做}}
+		  \begin{block}{说明}
+		  	在普通模式下，恢复被撤销的操作。
+		  \end{block}
+		  \begin{block}{操作}
+		  	按 \texttt{Ctrl+r} (redo) 即可。
+		  \end{block}
+		\end{frame}
+		
+		\begin{frame}
+		  \frametitle{\textbf{实例 19: \texttt{/} - 搜索}}
+		  \begin{block}{说明}
+		  	在普通模式下，进行文本搜索。
+		  \end{block}
+		  \begin{block}{操作}
+		  	\begin{enumerate}
+		  		\item 按 \texttt{/} 键。
+		  		\item 输入要搜索的关键词，按回车。
+		  		\item 光标会跳转到第一个匹配项。
+		  		\item 按 \texttt{n} 跳转到下一个匹配项，按 \texttt{N} 跳转到上一个。
+		  	\end{enumerate}
+		  \end{block}
+		\end{frame}
+
+		\begin{frame}
+		  \frametitle{\textbf{实例 20: 替换文本}}
+		  \begin{block}{说明}
+		  	在命令模式下，使用 \texttt{s} 命令进行文本替换。
+		  \end{block}
+		  \begin{block}{操作}
+		  	\begin{itemize}
+		  		\item \texttt{:s/old/new/g}: 将当前行所有的 "old" 替换为 "new"。
+		  		\item \texttt{:\%s/old/new/g}: 将整个文件中所有的 "old" 替换为 "new"。
+		  	\end{itemize}
+		  \end{block}
+		\end{frame}
+		
+
+\section{实验心得}
+
+
+		\begin{frame}
+		  \frametitle{\textbf{实验心得}}
+		
+		  \begin{itemize}
+		    \item \textbf{命令行是基础}：通过本次实验，深刻体会到 Shell 命令行是与计算机交互的最直接、最高效的方式之一。相比图形界面，命令行在处理批量任务和自动化脚本方面具有无与伦比的优势。
+		    \item \textbf{Vim 的哲学}：初次接触 Vim 会对其模式化的编辑方式感到不适，但随着练习的深入，逐渐理解了其“让手指留在主键区”的设计哲学。通过组合各种命令，可以实现非常复杂且精准的文本操作。
+            \item \textbf{工具的重要性}：Shell 和 Vim 是程序员和系统管理员的必备工具。熟练掌握它们不仅能提升开发效率，更能加深对操作系统工作原理的理解。
+            \item \textbf{实践出真知}：学习这些工具没有捷径，唯一的办法就是不断地在实际工作和学习中去使用它们，直到形成肌肉记忆。未来会继续探索更高级的用法和配置，让工具更好地为我服务。
+		  \end{itemize}
+		\end{frame}
+
+
+\section*{}
+            \begin{frame}
+
+                \begin{center}
+                    \begin{minipage}{1\textwidth}
+                        \setbeamercolor{mybox}{fg=white, bg=black!60!green}
+                        \begin{beamercolorbox}[wd=0.70\textwidth, rounded=true, shadow=true]{mybox}
+                        \LARGE \centering 感谢聆听！
+                        \end{beamercolorbox}
+                    \end{minipage}
+                \end{center}
+
+            \end{frame}
+
+\end{document}

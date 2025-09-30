@@ -1,0 +1,568 @@
+\documentclass[10pt,aspectratio=43,mathserif]{beamer}
+%设置为 Beamer 文档类型，设置字体为 10pt，长宽比为16:9，数学字体为 serif 风格
+
+%%%%-----导入宏包-----%%%%
+\usepackage{seu}
+\usepackage{xeCJK}
+\usepackage{amsmath,amsfonts,amssymb,bm}
+\usepackage{color}
+\usepackage{graphicx,hyperref,url}
+\usepackage{verbatim} % for comment environment
+%%%%%%%%%%%%%%%%%%
+
+%%%%-----设置字体-----%%%%
+%Windows和Mac OS下都可用
+\setsansfont[Path=fonts/]{Helvetica}
+
+%\setsansfont{Times New Roman}
+
+%仅Windows可用
+%\setCJKmainfont{Hiragino Sans GB W3}
+
+%仅Mac OS下可用
+%\setCJKmainfont{Songti SC}
+
+%设置 Beamer 主题
+\beamertemplateballitem
+
+\AtBeginSection[]
+{
+\begin{frame}<beamer>
+\frametitle{\textbf{目录}}
+\textbf{\tableofcontents[currentsection]}
+\end{frame}
+}
+
+%%%%----首页信息设置----%%%%
+\title[系统开发工具实验报告]{
+\fontsize{13pt}{18pt}
+\selectfont {系统开发工具实验报告}
+}
+\subtitle{
+\fontsize{9pt}{14pt}
+\selectfont
+\textbf{调试、元编程与PyTorch编程实例}
+}
+%%%%----标题设置
+
+%\author[R. Song]{
+% Bradley Reaves, Nolen Scaife, Dave Tian, Logan Blue, \
+% Patrick Traynor and Kevin R.B. Butler \\medskip
+% {\small {{reaves, scaife, daveti, bluel}@ufl.edu}} \
+% {\small {{traynor, butler}@cise.ufl.edu}}}
+\author[Wentao]{
+杜文韬 \\
+{\small duwentao@stu.ouc.edu.cn}
+}
+%%%%----个人信息设置
+
+\institute[OUCCS]{
+College of Computer Science and Technology\\
+Ocean University of China}
+%%%%----机构信息
+
+\date[\today]{
+\today}
+%%%%----日期信息
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame} %生成标题页
+
+\section*{目录}
+\begin{frame}
+	\frametitle{\textbf{目录}}
+	\textbf{\tableofcontents}
+	\end{frame}				%生成提纲页
+
+\section{调试及性能分析}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例1: 使用pdb进行基本调试}}
+        \begin{block}{\textbf{描述}}
+            使用Python的内置调试器pdb，在代码中设置一个跟踪点，启动调试会话。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+import pdb
+
+def my_function(x, y):
+result = x + y
+pdb.set_trace() # 设置断点
+result = result * 2
+return result
+
+print(my_function(3, 4))
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例2: 使用pdb设置和使用断点}}
+        \begin{block}{\textbf{描述}}
+           在pdb交互环境中，使用'b'命令在指定行设置断点，使用'c'命令继续执行直到断点。
+        \end{block}
+
+        \begin{block}{\textbf{pdb交互命令}}
+
+\begin{verbatim}
+(Pdb) b 5 # 在第5行设置断点
+(Pdb) c # 继续执行
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例3: 使用pdb检查变量}}
+        \begin{block}{\textbf{描述}}
+            在pdb交互环境中，使用'p'命令打印变量的值，以检查程序状态。
+        \end{block}
+
+        \begin{block}{\textbf{pdb交互命令}}
+
+\begin{verbatim}
+(Pdb) p x
+3
+(Pdb) p y
+4
+(Pdb) p result
+7
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例4: 使用cProfile进行函数性能分析}}
+        \begin{block}{\textbf{描述}}
+            使用cProfile来分析函数的性能，统计函数调用次数和执行时间。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+import cProfile
+
+def fib(n):
+if n <= 1:
+return n
+else:
+return fib(n-1) + fib(n-2)
+
+cProfile.run('fib(20)')
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例5: 使用snakeviz可视化cProfile输出}}
+        \begin{block}{\textbf{描述}}
+            将cProfile的输出保存到文件，并使用snakeviz工具在浏览器中进行可视化分析。
+        \end{block}
+
+        \begin{block}{\textbf{命令行操作}}
+
+\begin{verbatim}
+
+a "fib_profile" file is generated
+
+python -m cProfile -o fib_profile my_script.py
+
+open in browser
+
+snakeviz fib_profile
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例6: 使用line\_profiler进行行级性能分析}}
+        \begin{block}{\textbf{描述}}
+            使用line\_profiler逐行分析函数的性能，找出耗时最长的代码行。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+from line_profiler import LineProfiler
+
+def slow_function():
+total = 0
+for i in range(10000):
+total += i
+return total
+
+lp = LineProfiler()
+lp_wrapper = lp(slow_function)
+lp_wrapper()
+lp.print_stats()
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例7: 使用memory\_profiler进行内存分析}}
+        \begin{block}{\textbf{描述}}
+            使用memory\_profiler逐行分析函数的内存使用情况，发现内存泄漏。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+from memory_profiler import profile
+
+@profile
+def memory_hog():
+a = * (10 ** 6)
+b = * (2 * 10 ** 7)
+del b
+return a
+
+memory_hog()
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\section{元编程演示实验}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例8: 创建一个简单的装饰器}}
+        \begin{block}{\textbf{描述}}
+            创建一个装饰器，用于在函数执行前后打印信息。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+def my_decorator(func):
+def wrapper():
+print("函数执行前")
+func()
+print("函数执行后")
+return wrapper
+
+@my_decorator
+def say_hello():
+print("Hello!")
+
+say_hello()
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例9: 创建带参数的装饰器}}
+        \begin{block}{\textbf{描述}}
+            创建一个接受参数的装饰器，用于重复执行一个函数多次。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+def repeat(num_times):
+def decorator_repeat(func):
+def wrapper(*args, **kwargs):
+for _ in range(num_times):
+result = func(*args, **kwargs)
+return result
+return wrapper
+return decorator_repeat
+
+@repeat(num_times=3)
+def greet(name):
+print(f"Hello {name}")
+
+greet("World")
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例10: 使用getattr和setattr动态访问属性}}
+        \begin{block}{\textbf{描述}}
+            使用getattr和setattr在运行时动态地获取和设置对象的属性。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+class MyClass:
+x = 10
+
+obj = MyClass()
+print(getattr(obj, 'x')) # 获取属性 x 的值
+setattr(obj, 'y', 20) # 设置属性 y 的值
+print(obj.y)
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例11: 使用type动态创建类}}
+        \begin{block}{\textbf{描述}}
+            使用type()函数在运行时动态地创建一个类。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+def my_method(self):
+print("Hello from dynamically created class!")
+
+MyDynamicClass = type('MyDynamicClass', (object,),
+{'my_method': my_method})
+
+my_instance = MyDynamicClass()
+my_instance.my_method()
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例12: 一个简单的元类}}
+        \begin{block}{\textbf{描述}}
+            创建一个简单的元类，在创建类时打印类的信息。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+class MyMeta(type):
+def new(cls, name, bases, dct):
+print(f"Creating class: {name}")
+return super().new(cls, name, bases, dct)
+
+class MyClass(metaclass=MyMeta):
+pass
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例13: 使用元类强制编码风格}}
+        \begin{block}{\textbf{描述}}
+            创建一个元类，强制所有类属性都使用小写字母。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+class LowercaseAttrMeta(type):
+def new(cls, name, bases, dct):
+for attr_name in dct:
+if not attr_name.islower() and not attr_name.startswith('_'):
+raise TypeError(f"Attribute '{attr_name}' must be lowercase.")
+return super().new(cls, name, bases, dct)
+
+class MyClass(metaclass=LowercaseAttrMeta):
+my_attr = 1
+# another_attr = 2 # This would raise a TypeError
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例14: 使用exec动态执行代码}}
+        \begin{block}{\textbf{描述}}
+            使用exec()函数在运行时动态地执行一个字符串中的Python代码。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+code_string = "for i in range(5): print(f'Number: {i}')"
+exec(code_string)
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\section{PyTorch 编程}
+\begin{frame}[fragile]
+\frametitle{\textbf{实例15: 创建一个基本的PyTorch张量}}
+\begin{block}{\textbf{描述}}
+使用PyTorch创建一个基本的2D张量（矩阵）。
+\end{block}
+
+\begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+import torch
+
+x = torch.tensor([,])
+print(x)
+print(x.shape)
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例16: PyTorch张量操作}}
+        \begin{block}{\textbf{描述}}
+            演示PyTorch张量的基本操作，如加法、乘法和矩阵乘法。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+import torch
+
+x = torch.tensor([,])
+y = torch.tensor([,])
+
+逐元素加法
+
+z_add = x + y
+
+逐元素乘法
+
+z_mul = x * y
+
+矩阵乘法
+
+z_matmul = torch.matmul(x, y)
+
+print("Add:", z_add)
+print("Mul:", z_mul)
+print("Matmul:", z_matmul)
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例17: 使用nn.Module构建简单的神经网络}}
+        \begin{block}{\textbf{描述}}
+            使用PyTorch的nn.Module模块构建一个简单的前馈神经网络。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+import torch
+import torch.nn as nn
+
+class SimpleNet(nn.Module):
+def init(self):
+super(SimpleNet, self).init()
+self.fc1 = nn.Linear(10, 5)
+self.fc2 = nn.Linear(5, 2)
+
+def forward(self, x):
+    x = torch.relu(self.fc1(x))
+    x = self.fc2(x)
+    return x
+
+net = SimpleNet()
+print(net)
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例18: 定义损失函数和优化器}}
+        \begin{block}{\textbf{描述}}
+            为神经网络定义一个损失函数（交叉熵损失）和一个优化器（随机梯度下降）。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+import torch.nn as nn
+import torch.optim as optim
+
+Assume 'net' is the SimpleNet instance from the previous slide
+net = SimpleNet()
+
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.SGD(net.parameters(), lr=0.01)
+
+print(criterion)
+print(optimizer)
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例19: 一个简单的训练循环}}
+        \begin{block}{\textbf{描述}}
+            实现一个简单的训练循环，包括前向传播、计算损失、反向传播和更新权重。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+
+Assume 'net', 'criterion', 'optimizer' are defined
+Create dummy data
+
+inputs = torch.randn(3, 10)
+labels = torch.empty(3, dtype=torch.long).random_(2)
+
+optimizer.zero_grad() # 梯度清零
+outputs = net(inputs)
+loss = criterion(outputs, labels)
+loss.backward() # 反向传播
+optimizer.step() # 更新权重
+
+print(f"Loss: {loss.item()}")
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]
+		\frametitle{\textbf{实例20: 使用DataLoader处理数据集}}
+        \begin{block}{\textbf{描述}}
+            使用PyTorch的DataLoader来批量加载和处理数据集。
+        \end{block}
+
+        \begin{block}{\textbf{代码示例}}
+
+\begin{verbatim}
+import torch
+from torch.utils.data import TensorDataset, DataLoader
+
+创建一个虚拟数据集
+
+data = torch.randn(100, 10)
+labels = torch.randint(0, 2, (100,))
+dataset = TensorDataset(data, labels)
+dataloader = DataLoader(dataset, batch_size=10, shuffle=True)
+
+遍历DataLoader
+
+for batch_data, batch_labels in dataloader:
+print(batch_data.shape, batch_labels.shape)
+# Training code would go here
+\end{verbatim}
+\end{block}
+\end{frame}
+
+\section{心得体会}
+
+\begin{frame}
+	  \frametitle{\textbf{心得体会}}
+	
+	  \begin{itemize}
+	    \item \textbf{调试工具的重要性}：通过本次实验，我深刻体会到调试和性能分析工具在软件开发中的重要性。pdb、cProfile等工具能够帮助我们快速定位问题、找到性能瓶颈，从而提高代码质量和运行效率。
+	    \item \textbf{元编程的强大与风险}：元编程（如装饰器和元类）为Python语言增加了极大的灵活性和表现力，能够编写出更通用、更简洁的代码。但同时，过度使用元编程会增加代码的复杂度和理解难度，需要在实际开发中权衡利弊。
+        \item \textbf{PyTorch的简洁与高效}：PyTorch提供了一个直观且高效的深度学习编程环境。其动态计算图的特性使得模型构建和调试变得更加容易。通过本次实验，我掌握了PyTorch的基本操作，为后续的深度学习研究打下了坚实的基础。
+        \item \textbf{理论与实践的结合}：本次实验将理论知识与实际操作相结合，通过20个具体实例，加深了我对Python高级特性和PyTorch框架的理解。动手实践是学习编程和工具使用的最佳方式。
+	  \end{itemize}
+	\end{frame}
+
+\section*{}
+\begin{frame}
+
+\begin{center}
+                \begin{minipage}{1\textwidth}
+                    \setbeamercolor{mybox}{fg=white, bg=black!60!green}
+                    \begin{beamercolorbox}[wd=0.70\textwidth, rounded=true, shadow=true]{mybox}
+                    \LARGE \centering Thanks for Listening.
+                    \end{beamercolorbox}
+                \end{minipage}
+            \end{center}
+        \end{frame}
+
+\end{document}

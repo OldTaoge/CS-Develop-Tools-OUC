@@ -1,0 +1,403 @@
+\documentclass[10pt,aspectratio=43,mathserif]{beamer}		
+%设置为 Beamer 文档类型，设置字体为 10pt，长宽比为43，数学字体为 serif 风格
+
+%%%%-----导入宏包-----%%%%
+\usepackage{seu}
+\usepackage{xeCJK}
+\usepackage{amsmath,amsfonts,amssymb,bm}
+\usepackage{color}
+\usepackage{graphicx,hyperref,url}	
+%%%%%%%%%%%%%%%%%%
+
+
+%%%%-----设置字体-----%%%%
+%Windows和Mac OS下都可用
+\setsansfont[Path=fonts/]{Helvetica}
+
+%\setsansfont{Times New Roman}
+
+%仅Windows可用
+%\setCJKmainfont{Hiragino Sans GB W3}
+
+%仅Mac OS下可用
+%\setCJKmainfont{Songti SC}
+
+
+
+
+%设置 Beamer 主题
+\beamertemplateballitem
+
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>
+    \frametitle{\textbf{目录}}
+    \textbf{\tableofcontents[currentsection]}
+  \end{frame}
+}
+
+
+%%%%----首页信息设置----%%%%
+\title[System Development Tools Lab Report]{
+\fontsize{13pt}{18pt}
+\selectfont {系统开发工具实验报告}
+}
+\subtitle{
+\fontsize{9pt}{14pt}
+\selectfont
+\textbf{命令行环境与Python库使用实例}
+}			
+%%%%----标题设置
+
+
+%\author[R. Song]{
+%  Bradley Reaves, Nolen Scaife, Dave Tian, Logan Blue, \\
+%  Patrick Traynor and Kevin R.B. Butler \\\medskip
+%  {\small {\{reaves, scaife, daveti, bluel\}@ufl.edu}} \\
+%  {\small {\{traynor, butler\}@cise.ufl.edu}}}
+\author[Wentao]{
+  杜文韬 \\\medskip
+  {\small duwentao@stu.ouc.edu.cn} \\
+  \small Project: https://github.com/OldTaoge/CS-Develop-Tools-OUC
+}
+%%%%----个人信息设置
+
+\institute[OUCCS]{
+ College of Computer Science and Technology\\
+  Ocean University of China}
+%%%%----机构信息
+
+\date[\today]{
+ \today}
+%%%%----日期信息
+
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}				%生成标题页
+
+
+
+\section*{目录}
+
+		\begin{frame}
+		\frametitle{\textbf{目录}}
+		\textbf{\tableofcontents}
+		\end{frame}				%生成提纲页
+
+\section{使用实例}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 1: 文件和目录操作}}
+            \begin{block}{\textbf{描述}}
+                创建一个目录，进入该目录，创建一个文件，然后列出详细信息。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+mkdir my_project
+cd my_project
+touch main.py
+ls -l
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 2: 查找文件}}
+            \begin{block}{\textbf{描述}}
+                在当前目录及其子目录中，查找所有以 `.py` 结尾的文件。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+find . -name "*.py"
+\end{verbatim}
+            \end{block}
+        \end{frame}
+        
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 3: 文件内容搜索}}
+            \begin{block}{\textbf{描述}}
+                在所有 Python 文件中，搜索包含 "import" 关键字的行。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+grep "import" *.py
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 4: 使用管道组合命令}}
+            \begin{block}{\textbf{描述}}
+                列出当前目录的所有文件和目录的详细信息，然后筛选出其中包含 "txt" 的行。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+ls -l | grep "txt"
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 5: 命令替换创建备份}}
+            \begin{block}{\textbf{描述}}
+                复制一个文件，并使用当前日期作为备份文件名的一部分。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+cp main.py "main-backup-$(date +%F).py"
+\end{verbatim}
+            \end{block}
+        \end{frame}
+        
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 6: 进程替换比较文件}}
+            \begin{block}{\textbf{描述}}
+                比较两个文件排序后的内容差异。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+diff <(sort file1.txt) <(sort file2.txt)
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 7: 启动一个简单的Web服务器}}
+            \begin{block}{\textbf{描述}}
+                使用 Python 在端口 8000 启动一个 HTTP 服务器，用于共享当前目录的文件。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+python3 -m http.server 8000
+\end{verbatim}
+            \end{block}
+        \end{frame}
+        
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 8: 后台运行进程}}
+            \begin{block}{\textbf{描述}}
+                在后台启动 Python Web 服务器，这样可以继续使用终端。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+python3 -m http.server 8000 &
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 9: 管理后台作业}}
+            \begin{block}{\textbf{描述}}
+                查看后台运行的作业，并将第一个作业切换到前台运行。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+jobs
+fg %1
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 10: 终止进程}}
+            \begin{block}{\textbf{描述}}
+                使用 `kill` 命令终止在后台运行的第一个作业。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+kill %1
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 11: 远程登录}}
+            \begin{block}{\textbf{描述}}
+                使用 SSH 安全地登录到远程服务器。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+ssh user@remote-server.com
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 12: 安全复制文件}}
+            \begin{block}{\textbf{描述}}
+                使用 SCP 将本地文件安全地复制到远程服务器的主目录。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+scp localfile.txt user@remote-server.com:~/
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 13: 执行远程命令}}
+            \begin{block}{\textbf{描述}}
+                通过 SSH 在远程服务器上执行命令（例如 `ls`），而无需完全登录。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+ssh user@remote-server.com "ls -l /var/www"
+\end{verbatim}
+            \end{block}
+        \end{frame}
+        
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 14: 使用 NumPy 进行科学计算}}
+            \begin{block}{\textbf{描述}}
+                执行一个 Python 脚本，使用 NumPy 库创建一个数组并计算其平均值。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+# calculate_mean.py
+# import numpy as np
+# data = np.array([10, 20, 30, 40, 50])
+# print(f"Mean: {np.mean(data)}")
+
+python3 calculate_mean.py
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 15: 使用 Pillow 处理图像}}
+            \begin{block}{\textbf{描述}}
+                创建一个 Python 脚本，使用 Pillow 库来调整图像大小。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+# resize_image.py
+# import sys
+# from PIL import Image
+# img = Image.open(sys.argv[1])
+# img_resized = img.resize((400, 400))
+# img_resized.save(sys.argv[2])
+
+python3 resize_image.py input.jpg output.jpg
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 16: 使用 SciPy 进行图像滤波}}
+            \begin{block}{\textbf{描述}}
+                使用 SciPy 的 `ndimage` 模块对图像应用高斯模糊滤镜。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+# blur_image.py
+# from PIL import Image
+# import numpy as np
+# from scipy import ndimage
+# img = Image.open('input.jpg').convert('L')
+# arr = np.asarray(img)
+# blurred = ndimage.gaussian_filter(arr, sigma=3)
+# Image.fromarray(blurred).save('blurred.jpg')
+
+python3 blur_image.py
+\end{verbatim}
+            \end{block}
+        \end{frame}
+        
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 17: 使用 OpenCV 进行图像转换}}
+            \begin{block}{\textbf{描述}}
+                使用 OpenCV (cv2) 库将彩色图像转换为灰度图像。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+# to_grayscale.py
+# import cv2
+# img = cv2.imread('input.jpg')
+# gray_img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+# cv2.imwrite('grayscale.jpg', gray_img)
+
+python3 to_grayscale.py
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 18: 简单的Shell脚本}}
+            \begin{block}{\textbf{描述}}
+                编写一个 shell 脚本来自动化创建新项目目录和初始文件的过程。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+# setup_project.sh
+# #!/bin/bash
+# mkdir $1
+# touch $1/README.md
+
+bash setup_project.sh new_app
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 19: 循环处理文件}}
+            \begin{block}{\textbf{描述}}
+                使用 for 循环为当前目录中所有的 `.html` 文件添加 `.bak` 后缀。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+for file in *.html; do mv "$file" "$file.bak"; done
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+		\begin{frame}[fragile]
+			\frametitle{\textbf{实例 20: 使用 Pgmagick 转换图像格式}}
+            \begin{block}{\textbf{描述}}
+                使用 `pgmagick` 库将 PNG 图像转换为高质量的 JPEG 图像。
+            \end{block}
+            \begin{block}{\textbf{命令}}
+\begin{verbatim}
+# convert_format.py
+# from pgmagick import Image
+# img = Image('input.png')
+# img.quality(95)
+# img.write('output.jpg')
+
+python3 convert_format.py
+\end{verbatim}
+            \end{block}
+        \end{frame}
+
+\section{心得体会}
+
+
+		\begin{frame}
+		  \frametitle{\textbf{心得体会}}
+		
+		  \begin{itemize}
+		    \item 命令行环境是开发者不可或缺的工具，它提供了无与伦比的强大功能和灵活性，能够高效地完成图形界面难以实现的任务。
+		    \item 通过管道、重定向和命令替换等功能，可以将简单的单个命令组合起来，构建出解决复杂问题的强大工作流。
+            \item Python 及其丰富的第三方库（如 NumPy, Pillow, SciPy, OpenCV 等）是命令行的强大扩展，能够轻松实现复杂的数据处理和图像操作任务。
+            \item 熟练掌握作业控制（后台运行、切换）和远程操作（SSH, SCP）是现代软件开发的基本技能，极大地提高了开发和部署的效率。
+		  \end{itemize}
+		\end{frame}
+
+
+\section*{}
+            \begin{frame}
+
+                \begin{center}
+                    \begin{minipage}{1\textwidth}
+                        \setbeamercolor{mybox}{fg=white, bg=black!60!green}
+                        \begin{beamercolorbox}[wd=0.70\textwidth, rounded=true, shadow=true]{mybox}
+                        \LARGE \centering Thanks for Listening.
+                        \end{beamercolorbox}
+                    \end{minipage}
+                \end{center}
+            \end{frame}
+
+\end{document}
